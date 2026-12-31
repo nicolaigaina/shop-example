@@ -2,8 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createBus } from '../../../shared/bus.js';
 import { start } from '../src/index.js';
+import { shipsFree } from '../src/parcelService.js';
 
 const good = { orderId: 'demo', weightGrams: 3, carrier: 'demo' };
+
+test('shipping: orders over 50 USD ship for free', () => {
+  assert.equal(shipsFree({ totalCents: 5000, currency: 'USD' }), false);
+  assert.equal(shipsFree({ totalCents: 5001, currency: 'USD' }), true);
+});
 
 test('shipping: a new parcel starts as label', async () => {
   const { parcelService } = start(createBus());

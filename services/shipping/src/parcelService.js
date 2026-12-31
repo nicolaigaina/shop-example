@@ -5,6 +5,8 @@ import { validateParcel, validatePage } from './validators.js';
 // The allowed steps of a parcel: it only moves forward, one step at a time.
 const steps = ['label', 'handedOver', 'inTransit', 'arrived'];
 
+export const shipsFree = ({ totalCents, currency }) => currency === 'USD' && totalCents > 5000;
+
 export function createParcelService({ repository, publisher }) {
   async function get(id) {
     const parcel = await repository.find(id);
