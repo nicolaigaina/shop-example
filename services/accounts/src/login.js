@@ -6,8 +6,8 @@ export function createLogin(customers) {
     const customer = customers.get(email);
     if (!customer) return { ok: false };
 
-    const right = await matches(password, customer.hash);
-    if (!right) return { ok: false };
+    if (!matches(password, customer.hash)) return { ok: false };
+    customer.lastLoginAt = new Date().toISOString();
     return { ok: true, name: customer.name };
   };
 }
