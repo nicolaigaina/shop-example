@@ -1,0 +1,10 @@
+{
+  "name": "shop-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small online shop, one folder per service",
+  "scripts": {
+    "test": "node --test"
+  }
+}
